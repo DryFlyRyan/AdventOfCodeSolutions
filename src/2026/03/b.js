@@ -1,8 +1,6 @@
-import inputFormatter from '../_shared/inputFormatter.js';
+import { runIfMain } from '../_shared/inputFormatter.js';
 
-(async () => {
-  const rawInput = await inputFormatter(process.argv[2]);
-
+export const solve = (rawInput) => {
   const trees = [];
   const treeSet = new Set();
   rawInput.forEach((row, y) => {
@@ -34,5 +32,7 @@ import inputFormatter from '../_shared/inputFormatter.js';
     });
   });
 
-  console.log(countedSquares);
-})();
+  return countedSquares;
+};
+
+runIfMain(import.meta.url, solve);
