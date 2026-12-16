@@ -1,4 +1,4 @@
-import inputFormatter from "../_shared/inputFormatter.js";
+import inputFormatter from '../_shared/inputFormatter.js';
 
 const navNodes = ['r', 'o', 'y', 'g', 'b', 'v'];
 
@@ -18,16 +18,15 @@ const navNodes = ['r', 'o', 'y', 'g', 'b', 'v'];
       break;
     }
 
-    
     if (instructionsArray[instructionIndex] === navNodes[navNodeIndex]) {
-      instructionIndex++
+      instructionIndex++;
       totalDistance += stepCount;
       stepCount = 0;
     }
-    
-    stepCount++
+
+    stepCount++;
     navNodeIndex = navNodeIndex + 1 <= navNodes.length - 1 ? navNodeIndex + 1 : 0;
   }
 
-  console.log(totalDistance)
-})()
+  console.log(totalDistance);
+})();
