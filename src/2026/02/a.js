@@ -1,4 +1,4 @@
-import inputFormatter from "../_shared/inputFormatter.js";
+import inputFormatter from '../_shared/inputFormatter.js';
 
 const navNodes = ['r', 'o', 'y', 'g', 'b', 'v'];
 
@@ -6,28 +6,21 @@ const navNodes = ['r', 'o', 'y', 'g', 'b', 'v'];
   const [input] = await inputFormatter();
   const instructionsArray = input.split('');
 
-  let finished = false;
   let navNodeIndex = 1;
   let instructionIndex = 0;
   let stepCount = 1;
   let totalDistance = 0;
 
-  while (!finished) {
-    if (instructionIndex > instructionsArray.length - 1) {
-      finished = true;
-      break;
-    }
-
-    
+  while (instructionIndex < instructionsArray.length) {
     if (instructionsArray[instructionIndex] === navNodes[navNodeIndex]) {
-      instructionIndex++
+      instructionIndex++;
       totalDistance += stepCount;
       stepCount = 0;
     }
-    
-    stepCount++
+
+    stepCount++;
     navNodeIndex = navNodeIndex + 1 <= navNodes.length - 1 ? navNodeIndex + 1 : 0;
   }
 
-  console.log(totalDistance)
-})()
+  console.log(totalDistance);
+})();

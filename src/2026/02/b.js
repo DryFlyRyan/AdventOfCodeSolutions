@@ -6,7 +6,6 @@ const navNodes = ['r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v'];
   const [input] = await inputFormatter();
   const instructionsArray = input.split('');
 
-  let finished = false;
   let startWaypoint = true;
   let navNodeIndex = 0;
   let instructionIndex = 0;
@@ -43,16 +42,11 @@ const navNodes = ['r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v'];
 
   buildNewInstructions();
 
-  while (!finished) {
+  while (instructionIndex < newInstructions.length) {
     if (startWaypoint) {
       stepCount++;
       navNodeIndex++;
       startWaypoint = false;
-    }
-
-    if (instructionIndex > newInstructions.length - 1) {
-      finished = true;
-      break;
     }
 
     if (newInstructions[instructionIndex] === navNodes[navNodeIndex]) {
