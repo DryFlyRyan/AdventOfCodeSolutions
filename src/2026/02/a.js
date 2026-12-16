@@ -3,7 +3,7 @@ import inputFormatter from "../_shared/inputFormatter.js";
 const navNodes = ['r', 'o', 'y', 'g', 'b', 'v'];
 
 (async () => {
-  const [input] = await inputFormatter();
+  const [input] = await inputFormatter(process.argv[2]);
   const instructionsArray = input.split('');
 
   let finished = false;
