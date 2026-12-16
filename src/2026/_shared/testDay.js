@@ -15,6 +15,9 @@ export default async (testFileUrl) => {
   const day = path.basename(dir);
   const year = path.basename(path.dirname(dir));
 
+  // Folders starting with _ (like _template) aren't puzzle days.
+  if (day.startsWith('_')) return;
+
   const expected = JSON.parse(await readFile(path.join(dir, 'expected.json'), 'utf-8'));
 
   const parts = await Promise.all(Object.entries(expected).map(async ([part, cases]) => {
@@ -24,6 +27,11 @@ export default async (testFileUrl) => {
 
   describe(`${year} day ${day}`, () => {
     parts.forEach(({ part, cases, solve }) => {
+      // A part with no answers yet shows up as a reminder instead of silently passing.
+      if (!Object.keys(cases).length) {
+        test.todo(`part ${part}: add answers to expected.json`);
+      }
+
       Object.entries(cases).forEach(([fileName, answer]) => {
         const exists = existsSync(path.join(dir, `${fileName}.txt`));
 
