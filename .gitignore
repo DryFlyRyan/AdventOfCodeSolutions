@@ -2,6 +2,7 @@ node_modules
 *.json
 !package.json
 !package-lock.json
+!tsconfig.json
 !expected.json
 yarn.lock
 src/2026/*/input.txt

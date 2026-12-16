@@ -1,8 +1,10 @@
 import js from '@eslint/js';
 import stylistic from '@stylistic/eslint-plugin';
+import { defineConfig } from 'eslint/config';
 import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
-export default [
+export default defineConfig(
   {
     ignores: [
       'config/',
@@ -17,6 +19,12 @@ export default [
 
   // ESLint's own recommended rules: likely bugs, not style.
   js.configs.recommended,
+
+  // TypeScript-aware versions of the recommended rules, for .ts files.
+  {
+    files: ['**/*.ts'],
+    extends: [tseslint.configs.recommended],
+  },
 
   // Formatting rules, set up to match the Airbnb style this repo already follows.
   stylistic.configs.customize({
@@ -51,4 +59,13 @@ export default [
       '@stylistic/semi': ['warn', 'always'],
     },
   },
-];
+
+  // In .ts files the TypeScript version of no-unused-vars replaces the core rule.
+  {
+    files: ['**/*.ts'],
+    rules: {
+      'no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-vars': 'warn',
+    },
+  },
+);

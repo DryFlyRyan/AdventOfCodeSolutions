@@ -1,7 +1,7 @@
-import { runIfMain } from '../_shared/inputFormatter.js';
+import { runIfMain, type Solve } from '../_shared/inputFormatter.ts';
 
 // True if repeating a length-p instruction list can produce this barcode.
-const periodWorks = (barcode, p) => {
+const periodWorks = (barcode: string, p: number): boolean => {
   const slots = new Array(p).fill('?');
 
   for (let i = 0; i < barcode.length; i++) {
@@ -16,13 +16,13 @@ const periodWorks = (barcode, p) => {
   return true;
 };
 
-const minInstructions = (barcode) => {
+const minInstructions = (barcode: string): number => {
   for (let p = 1; p < barcode.length; p++) {
     if (periodWorks(barcode, p)) return p;
   }
   return barcode.length;
 };
 
-export const solve = (barcodes) => barcodes.reduce((sum, barcode) => sum + minInstructions(barcode), 0);
+export const solve: Solve = (barcodes) => barcodes.reduce((sum, barcode) => sum + minInstructions(barcode), 0);
 
 runIfMain(import.meta.url, solve);

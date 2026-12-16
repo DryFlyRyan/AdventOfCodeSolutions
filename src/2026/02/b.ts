@@ -1,8 +1,8 @@
-import { runIfMain } from '../_shared/inputFormatter.js';
+import { runIfMain, type Solve } from '../_shared/inputFormatter.ts';
 
 const navNodes = ['r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v'];
 
-export const solve = ([input]) => {
+export const solve: Solve = ([input = '']) => {
   const instructionsArray = input.split('');
 
   let startWaypoint = true;
@@ -11,15 +11,16 @@ export const solve = ([input]) => {
   let stepCount = 0;
   let totalDistance = 0;
 
-  const newInstructions = [];
+  const newInstructions: string[] = [];
 
-  const findNextInstructionIndex = (workingNavArray) => {
+  const findNextInstructionIndex = (workingNavArray: string[]): string[] => {
     for (let i = 5; i >= 0; i--) {
       const navIndex = instructionsArray.indexOf(workingNavArray[i]);
       if (navIndex >= 0) {
         return instructionsArray.splice(navIndex, 1);
       }
     }
+    return [];
   };
 
   const buildNewInstructions = () => {

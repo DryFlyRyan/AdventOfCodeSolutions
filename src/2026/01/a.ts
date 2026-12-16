@@ -1,8 +1,8 @@
-import { runIfMain } from '../_shared/inputFormatter.js';
+import { runIfMain, type Solve } from '../_shared/inputFormatter.ts';
 
-export const solve = (input) => {
-  const inventoryCounts = input.reduce((inventoryCount, crateId) => {
-    inventoryCount[crateId] ? inventoryCount[crateId]++ : inventoryCount[crateId] = 1;
+export const solve: Solve = (input) => {
+  const inventoryCounts = input.reduce<Record<string, number>>((inventoryCount, crateId) => {
+    inventoryCount[crateId] = (inventoryCount[crateId] ?? 0) + 1;
     return inventoryCount;
   }, {});
 

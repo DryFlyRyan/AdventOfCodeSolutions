@@ -1,8 +1,8 @@
-import { runIfMain } from '../_shared/inputFormatter.js';
+import { runIfMain, type Solve } from '../_shared/inputFormatter.ts';
 
 const navNodes = ['r', 'o', 'y', 'g', 'b', 'v'];
 
-export const solve = ([input]) => {
+export const solve: Solve = ([input = '']) => {
   const instructionsArray = input.split('');
 
   let navNodeIndex = 1;

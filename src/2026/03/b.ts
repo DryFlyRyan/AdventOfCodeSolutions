@@ -1,8 +1,8 @@
-import { runIfMain } from '../_shared/inputFormatter.js';
+import { runIfMain, type Solve } from '../_shared/inputFormatter.ts';
 
-export const solve = (rawInput) => {
-  const trees = [];
-  const treeSet = new Set();
+export const solve: Solve = (rawInput) => {
+  const trees: [number, number][] = [];
+  const treeSet = new Set<string>();
   rawInput.forEach((row, y) => {
     row.split('').forEach((cell, x) => {
       if (cell === '#') {
