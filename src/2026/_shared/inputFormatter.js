@@ -20,5 +20,6 @@ export const runIfMain = async (moduleUrl, solve) => {
   if (!process.argv[1] || moduleUrl !== pathToFileURL(process.argv[1]).href) return;
 
   const lines = await readLines(path.dirname(process.argv[1]), process.argv[2]);
-  console.log(solve(lines));
+  // String() so BigInt answers print as plain numbers (4268, not 4268n).
+  console.log(String(solve(lines)));
 };
