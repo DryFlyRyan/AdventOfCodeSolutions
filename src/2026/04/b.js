@@ -1,4 +1,4 @@
-import inputFormatter from '../_shared/inputFormatter.js';
+import { runIfMain } from '../_shared/inputFormatter.js';
 
 // True if repeating a length-p instruction list can produce this barcode.
 const periodWorks = (barcode, p) => {
@@ -23,8 +23,7 @@ const minInstructions = (barcode) => {
   return barcode.length;
 };
 
-(async () => {
-  // The whole document is one barcode: inputFormatter splits on newlines, so join them back up.
-  const lines = await inputFormatter(process.argv[2]);
-  console.log(minInstructions(lines.join('')));
-})();
+// The whole document is one barcode: the input arrives split into lines, so join them back up.
+export const solve = (lines) => minInstructions(lines.join(''));
+
+runIfMain(import.meta.url, solve);

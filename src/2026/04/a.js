@@ -1,4 +1,4 @@
-import inputFormatter from '../_shared/inputFormatter.js';
+import { runIfMain } from '../_shared/inputFormatter.js';
 
 // True if repeating a length-p instruction list can produce this barcode.
 const periodWorks = (barcode, p) => {
@@ -23,8 +23,6 @@ const minInstructions = (barcode) => {
   return barcode.length;
 };
 
-(async () => {
-  const barcodes = await inputFormatter(process.argv[2]);
-  const total = barcodes.reduce((sum, barcode) => sum + minInstructions(barcode), 0);
-  console.log(total);
-})();
+export const solve = (barcodes) => barcodes.reduce((sum, barcode) => sum + minInstructions(barcode), 0);
+
+runIfMain(import.meta.url, solve);

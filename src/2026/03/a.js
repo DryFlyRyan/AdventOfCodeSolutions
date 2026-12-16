@@ -1,7 +1,6 @@
-import inputFormatter from '../_shared/inputFormatter.js';
+import { runIfMain } from '../_shared/inputFormatter.js';
 
-(async () => {
-  const rawInput = await inputFormatter();
+export const solve = (rawInput) => {
   const input = rawInput.map((row) => row.split(''));
 
   let countedSquares = 0;
@@ -21,5 +20,7 @@ import inputFormatter from '../_shared/inputFormatter.js';
       }
     }
   }
-  console.log(countedSquares);
-})();
+  return countedSquares;
+};
+
+runIfMain(import.meta.url, solve);

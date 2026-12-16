@@ -1,9 +1,8 @@
-import inputFormatter from '../_shared/inputFormatter.js';
+import { runIfMain } from '../_shared/inputFormatter.js';
 
 const navNodes = ['r', 'o', 'y', 'g', 'b', 'v'];
 
-(async () => {
-  const [input] = await inputFormatter(process.argv[2]);
+export const solve = ([input]) => {
   const instructionsArray = input.split('');
 
   let navNodeIndex = 1;
@@ -22,5 +21,7 @@ const navNodes = ['r', 'o', 'y', 'g', 'b', 'v'];
     navNodeIndex = navNodeIndex + 1 <= navNodes.length - 1 ? navNodeIndex + 1 : 0;
   }
 
-  console.log(totalDistance);
-})();
+  return totalDistance;
+};
+
+runIfMain(import.meta.url, solve);
