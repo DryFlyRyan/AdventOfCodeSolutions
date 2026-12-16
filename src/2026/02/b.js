@@ -3,7 +3,7 @@ import inputFormatter from '../_shared/inputFormatter.js';
 const navNodes = ['r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v'];
 
 (async () => {
-  const [input] = await inputFormatter();
+  const [input] = await inputFormatter(process.argv[2]);
   const instructionsArray = input.split('');
 
   let startWaypoint = true;
@@ -18,7 +18,7 @@ const navNodes = ['r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v'];
     for (let i = 5; i >= 0; i--) {
       const navIndex = instructionsArray.indexOf(workingNavArray[i]);
       if (navIndex >= 0) {
-        return instructionsArray.splice(navNodeIndex, 1);
+        return instructionsArray.splice(navIndex, 1);
       }
     }
   };
