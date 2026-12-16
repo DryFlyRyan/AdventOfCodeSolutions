@@ -1,4 +1,7 @@
 node_modules
 *.json
 !package.json
+!package-lock.json
 !.eslintrc.json
+yarn.lock
+src/2026/*/input.txt
