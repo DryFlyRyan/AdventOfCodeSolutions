@@ -1,6 +1,6 @@
-import { runIfMain } from '../_shared/inputFormatter.js';
+import { runIfMain, type Solve } from '../_shared/inputFormatter.ts';
 
-export const solve = (rawInput) => {
+export const solve: Solve = (rawInput) => {
   const input = rawInput.map((row) => row.split(''));
 
   let countedSquares = 0;

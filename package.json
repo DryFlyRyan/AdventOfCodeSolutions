@@ -1,14 +1,18 @@
 {
   "scripts": {
-    "test": "node --test \"src/*/[0-9][0-9]/*.test.js\"",
+    "typecheck": "tsc",
+    "test": "node --test \"src/*/[0-9][0-9]/*.test.ts\"",
     "lint": "eslint src/2026",
-    "new-day": "node src/2026/_shared/newDay.js"
+    "new-day": "node src/2026/_shared/newDay.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^6.1.0",
+    "@types/node": "^22.20.8",
     "eslint": "^10.17.0",
-    "globals": "^17.15.0"
+    "globals": "^17.15.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
   },
   "type": "module"
 }

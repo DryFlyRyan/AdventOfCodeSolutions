@@ -28,4 +28,4 @@ const relativeDir = path.relative(process.cwd(), dayDir).replaceAll('\\', '/');
 console.log(`Created ${relativeDir}. Next:
   1. Paste your puzzle input into ${relativeDir}/input.txt and the example into test.txt
   2. Add the example answer to expected.json, e.g. { "a": { "test": 42 }, "b": {} }
-  3. Run: node --test ${relativeDir}/day.test.js`);
+  3. Run: node --test ${relativeDir}/day.test.ts`);
