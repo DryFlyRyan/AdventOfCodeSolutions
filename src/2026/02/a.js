@@ -6,18 +6,12 @@ const navNodes = ['r', 'o', 'y', 'g', 'b', 'v'];
   const [input] = await inputFormatter();
   const instructionsArray = input.split('');
 
-  let finished = false;
   let navNodeIndex = 1;
   let instructionIndex = 0;
   let stepCount = 1;
   let totalDistance = 0;
 
-  while (!finished) {
-    if (instructionIndex > instructionsArray.length - 1) {
-      finished = true;
-      break;
-    }
-
+  while (instructionIndex < instructionsArray.length) {
     if (instructionsArray[instructionIndex] === navNodes[navNodeIndex]) {
       instructionIndex++;
       totalDistance += stepCount;
