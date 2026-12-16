@@ -37,7 +37,9 @@ export default async (testFileUrl) => {
 
         test(`part ${part}: ${fileName} → ${answer}`, { skip: !exists && `no ${fileName}.txt` }, async () => {
           const lines = await readLines(dir, fileName);
-          assert.equal(solve(lines), answer);
+          // Compared as strings so BigInt answers match, and huge answers can be
+          // written as strings in expected.json.
+          assert.equal(String(solve(lines)), String(answer));
         });
       });
     });
